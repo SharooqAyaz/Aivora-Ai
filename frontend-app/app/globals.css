@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
+/* `dark:` utilities apply inside the subtree rooted at [data-theme="dark"]
+   (set on <html> by next-themes, see app/components/Providers.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f8f9ff;
+  --panel: #ffffff;
+  --surface: #f3f4fa;
+  --surface-hover: #eef0ff;
+  --border-color: #e6e8f5;
+  --foreground: #0f1535;
+  --secondary: #5b6080;
+  --muted: #8a8fb0;
+  --prose: #2a2f4a;
+
+  --accent: #3b82f6;
+  --danger: #ef4444;
+
+  --warning-bg: #fef3c7;
+  --warning-fg: #92400e;
+
+  --legal-bg: #fff8e1;
+  --legal-border: rgba(242, 201, 76, 0.6);
+  --legal-fg: #6b5b00;
+
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --shadow-sm: 0 1px 2px rgba(15, 21, 53, 0.06);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 21, 53, 0.15), 0 8px 10px -6px rgba(15, 21, 53, 0.1);
+
+  --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 60%, #38bdf8 100%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0a0e22;
+  --panel: #121936;
+  --surface: #1a2347;
+  --surface-hover: #212c56;
+  --border-color: #2a3563;
+  --foreground: #eef0ff;
+  --secondary: #a9b0d6;
+  --muted: #7c84ad;
+  --prose: #c7cce8;
+
+  --accent: #3b82f6;
+  --danger: #f87171;
+
+  --warning-bg: #3a2e0c;
+  --warning-fg: #fcd34d;
+
+  --legal-bg: #332b0a;
+  --legal-border: rgba(242, 201, 76, 0.35);
+  --legal-fg: #f5d76e;
+
+  --overlay: rgba(0, 0, 0, 0.75);
+
+  --shadow-sm: 0 0 0 1px rgba(139, 92, 246, 0.08);
+  --shadow-xl: 0 0 0 1px rgba(56, 189, 248, 0.14), 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border-color);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility elevated-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+@utility elevated-xl {
+  box-shadow: var(--shadow-xl);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.brand-gradient-bg {
+  background: var(--brand-gradient);
+}
+
+.brand-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dark-mode-only glow behind the welcome-screen logo (see page.tsx). Hidden
+   in light mode so the logo looks like a normal icon there, not a smudge. */
+.logo-glow::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  display: none;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.35), rgba(56, 189, 248, 0.18) 60%, transparent 80%);
+  filter: blur(24px);
+}
+:root[data-theme="dark"] .logo-glow::before {
+  display: block;
+}
+
+/* Voice mode orb states */
+@keyframes voice-pulse-listen {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes voice-pulse-think {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes voice-pulse-speak {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.06); }
+  50% { transform: scale(0.96); }
+  75% { transform: scale(1.04); }
+}
+.voice-orb-listening { animation: voice-pulse-listen 1.4s ease-in-out infinite; }
+.voice-orb-thinking { animation: voice-pulse-think 1.2s ease-in-out infinite; }
+.voice-orb-speaking { animation: voice-pulse-speak 0.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-orb-listening, .voice-orb-thinking, .voice-orb-speaking {
+    animation: none;
+  }
 }

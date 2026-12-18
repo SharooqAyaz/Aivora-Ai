@@ -4,3 +4,5 @@ httpx
 python-dotenv
 python-multipart
 pypdf
+psycopg[binary]
+PyJWT[crypto]
